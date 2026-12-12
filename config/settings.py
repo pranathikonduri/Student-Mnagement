@@ -13,7 +13,6 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 from pathlib import Path
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -35,6 +34,9 @@ ALLOWED_HOSTS = [
     '127.0.0.1',
     'studentmanagement-eta-nine.vercel.app',
     'studentmanagement-d7mliz6ar-nxt-assess1.vercel.app',
+    'studentmnagement.vercel.app',
+    'studentmnagement-git-main-nxt-assess1.vercel.app',
+    'studentmnagement-8kpjoszv3-nxt-assess1.vercel.app',
 ]
 ALLOWED_HOSTS.extend(
     host.strip()
@@ -51,7 +53,10 @@ CSRF_TRUSTED_ORIGINS = [
     for origin in os.environ.get(
         'DJANGO_CSRF_TRUSTED_ORIGINS',
         'https://studentmanagement-eta-nine.vercel.app,'
-        'https://studentmanagement-d7mliz6ar-nxt-assess1.vercel.app',
+        'https://studentmanagement-d7mliz6ar-nxt-assess1.vercel.app,'
+        'https://studentmnagement.vercel.app,'
+        'https://studentmnagement-git-main-nxt-assess1.vercel.app,'
+        'https://studentmnagement-8kpjoszv3-nxt-assess1.vercel.app',
     ).split(',')
     if origin.strip()
 ]
