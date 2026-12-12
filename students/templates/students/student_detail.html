@@ -1,0 +1,27 @@
+{% extends 'students/base.html' %}
+
+{% block title %}{{ student.name }} | Student Management{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+    <div>
+        <a href="{% url 'students:dashboard' %}" class="text-decoration-none">&larr; Back to students</a>
+        <h1 class="h2 mt-2 mb-0">{{ student.name }}</h1>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-primary" href="{% url 'students:student_update' student.pk %}">Edit</a>
+        <a class="btn btn-outline-danger" href="{% url 'students:student_delete' student.pk %}">Delete</a>
+    </div>
+</div>
+<section class="card shadow-sm">
+    <div class="card-body p-4">
+        <dl class="row mb-0">
+            <dt class="col-sm-4 col-lg-3">Roll number</dt><dd class="col-sm-8 col-lg-9">{{ student.roll_number }}</dd>
+            <dt class="col-sm-4 col-lg-3">Email</dt><dd class="col-sm-8 col-lg-9"><a href="mailto:{{ student.email }}">{{ student.email }}</a></dd>
+            <dt class="col-sm-4 col-lg-3">Department</dt><dd class="col-sm-8 col-lg-9">{{ student.department }}</dd>
+            <dt class="col-sm-4 col-lg-3">Year</dt><dd class="col-sm-8 col-lg-9">{{ student.year }}</dd>
+            <dt class="col-sm-4 col-lg-3">Phone number</dt><dd class="col-sm-8 col-lg-9">{{ student.phone_number }}</dd>
+        </dl>
+    </div>
+</section>
+{% endblock %}

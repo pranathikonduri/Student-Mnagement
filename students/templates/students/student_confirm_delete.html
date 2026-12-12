@@ -1,0 +1,18 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Delete {{ student.name }} | Student Management{% endblock %}
+
+{% block content %}
+<div class="confirm-card card border-danger shadow-sm mx-auto">
+    <div class="card-body p-4 p-md-5">
+        <h1 class="h3 text-danger">Delete student?</h1>
+        <p>Are you sure you want to permanently delete <strong>{{ student.name }}</strong> ({{ student.roll_number }})?</p>
+        <p class="text-secondary">This action cannot be undone.</p>
+        <form method="post">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">Yes, delete student</button>
+            <a class="btn btn-outline-secondary" href="{% url 'students:student_detail' student.pk %}">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+body {
+    background: #f5f7fb;
+    color: #172033;
+}
+
+.auth-card {
+    max-width: 470px;
+}
+
+.form-card,
+.confirm-card {
+    max-width: 680px;
+}
+
+.stat-card {
+    border: 0;
+    border-left: 4px solid #0d6efd;
+    box-shadow: 0 0.125rem 0.5rem rgba(23, 32, 51, 0.08);
+}
+
+.search-form {
+    max-width: 100%;
+}
+
+.search-form input {
+    min-width: 210px;
+}
+
+.message-stack {
+    max-width: 900px;
+    margin: 0 auto 1rem;
+}
+
+@media (max-width: 575.98px) {
+    .search-form {
+        flex-wrap: wrap;
+    }
+
+    .search-form input {
+        flex: 1 1 100%;
+    }
+}
