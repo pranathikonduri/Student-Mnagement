@@ -26,10 +26,35 @@ SECRET_KEY = os.environ.get(
     'django-insecure-local-development-key-not-for-production',
 )
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Debug pages can disclose sensitive settings and request data, so enable them
+# only explicitly during local development.
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False').lower() in {'true', '1', 'yes'}
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    'studentmanagement-eta-nine.vercel.app',
+    'studentmanagement-d7mliz6ar-nxt-assess1.vercel.app',
+]
+ALLOWED_HOSTS.extend(
+    host.strip()
+    for host in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',')
+    if host.strip()
+)
+
+vercel_url = os.environ.get('VERCEL_URL', '').strip()
+if vercel_url:
+    ALLOWED_HOSTS.append(vercel_url)
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get(
+        'DJANGO_CSRF_TRUSTED_ORIGINS',
+        'https://studentmanagement-eta-nine.vercel.app,'
+        'https://studentmanagement-d7mliz6ar-nxt-assess1.vercel.app',
+    ).split(',')
+    if origin.strip()
+]
 
 
 # Application definition

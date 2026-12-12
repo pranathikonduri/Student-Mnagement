@@ -7,6 +7,7 @@ app_name = 'students'
 urlpatterns = [
     path('', views.dashboard, name='dashboard'),
     path('accounts/register/', views.register, name='register'),
+    path('register/', views.register, name='register_shortcut'),
     path('accounts/login/', views.login_view, name='login'),
     path('accounts/logout/', views.logout_view, name='logout'),
     path('students/add/', views.student_create, name='student_create'),
