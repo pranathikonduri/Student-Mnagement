@@ -9,6 +9,7 @@ A beginner-friendly Django application for managing student records. It uses Dja
 - Login and POST-only logout
 - Authenticated student dashboard and CRUD pages
 - Student search by name or roll number
+- Student phone numbers validated as 10-digit Indian mobile numbers, with optional +91 prefix
 - Unique student roll numbers and server-side form validation
 - Django Admin support
 

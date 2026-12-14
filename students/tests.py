@@ -16,7 +16,7 @@ class StudentManagementTests(TestCase):
             email='anita@example.com',
             department='Computer Science',
             year=2,
-            phone_number='+1 555 0100',
+            phone_number='9876543210',
         )
 
     def test_student_pages_require_login(self):
@@ -87,12 +87,29 @@ class StudentManagementTests(TestCase):
                 'email': 'another@example.com',
                 'department': 'Mathematics',
                 'year': 1,
-                'phone_number': '5550101',
+                'phone_number': '9876543211',
             },
         )
         self.assertEqual(response.status_code, 200)
         self.assertEqual(Student.objects.count(), 1)
         self.assertContains(response, 'Student with this Roll number already exists.')
+
+    def test_invalid_phone_number_is_rejected(self):
+        self.client.force_login(self.user)
+        response = self.client.post(
+            reverse('students:student_create'),
+            {
+                'name': 'Another Student',
+                'roll_number': 'CS-102',
+                'email': 'another@example.com',
+                'department': 'Mathematics',
+                'year': 1,
+                'phone_number': '12345676',
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(Student.objects.count(), 1)
+        self.assertContains(response, 'Enter a valid 10-digit Indian mobile number')
 
     def test_empty_student_submission_shows_required_errors(self):
         self.client.force_login(self.user)
@@ -123,7 +140,7 @@ class StudentManagementTests(TestCase):
             'email': 'ravi@example.com',
             'department': 'Computer Science',
             'year': 1,
-            'phone_number': '5550202',
+            'phone_number': '9876543212',
         }
         response = self.client.post(reverse('students:student_create'), student_data)
         student = Student.objects.get(roll_number='CS-202')

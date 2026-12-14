@@ -1,3 +1,5 @@
+import re
+
 from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
@@ -43,14 +45,37 @@ class StudentForm(forms.ModelForm):
         model = Student
         fields = ('name', 'roll_number', 'email', 'department', 'year', 'phone_number')
         labels = {'name': 'Student name'}
+        help_texts = {
+            'phone_number': 'Enter a 10-digit Indian mobile number. You may include the +91 country code.',
+        }
         widgets = {
             'name': forms.TextInput(attrs={'class': 'form-control'}),
             'roll_number': forms.TextInput(attrs={'class': 'form-control'}),
             'email': forms.EmailInput(attrs={'class': 'form-control'}),
             'department': forms.TextInput(attrs={'class': 'form-control'}),
             'year': forms.NumberInput(attrs={'class': 'form-control', 'min': 1}),
-            'phone_number': forms.TextInput(attrs={'class': 'form-control', 'autocomplete': 'tel'}),
+            'phone_number': forms.TextInput(
+                attrs={
+                    'class': 'form-control',
+                    'type': 'tel',
+                    'autocomplete': 'tel',
+                    'inputmode': 'tel',
+                }
+            ),
         }
+
+    def clean_phone_number(self):
+        phone_number = re.sub(r'[\s()-]', '', self.cleaned_data['phone_number'])
+        if phone_number.startswith('+91'):
+            phone_number = phone_number[3:]
+        elif len(phone_number) == 12 and phone_number.startswith('91'):
+            phone_number = phone_number[2:]
+
+        if not re.fullmatch(r'[6-9]\d{9}', phone_number):
+            raise forms.ValidationError(
+                'Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.'
+            )
+        return phone_number
 
     def clean_roll_number(self):
         return self.cleaned_data['roll_number'].strip()
